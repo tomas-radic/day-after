@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { DiaryProvider } from "@/components/diary-context";
+import { Sheets } from "@/components/sheets";
 import { ToastMessage } from "@/components/toast";
 import { TopBar } from "@/components/top-bar";
 import { thisMinute } from "@/lib/time";
@@ -20,6 +21,7 @@ export default async function MainLayout({ children }: { children: React.ReactNo
         <TopBar />
         {children}
       </div>
+      <Sheets />
       <ToastMessage />
     </DiaryProvider>
   );
