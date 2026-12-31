@@ -5,7 +5,7 @@ import { PersonSheet } from "./person-sheet";
 import { SessionSheet } from "./session-sheet";
 
 /** Shows the open sheet. The key gives every opening a fresh, empty form. */
-export function Sheets() {
+export function Sheets(): React.ReactElement | null {
   const { sheet, people, sessions } = useDiary();
   if (!sheet) return null;
   switch (sheet.type) {
