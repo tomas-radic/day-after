@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "app", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3200 },
+    { "name": "design", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "4327", "--directory", "design"], "port": 4327 }
+  ]
+}
