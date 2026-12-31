@@ -6,3 +6,117 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum Sex {
+  female
+  male
+}
+
+enum Pace {
+  slow
+  average
+  fast
+}
+
+enum Food {
+  empty
+  light
+  full
+}
+
+/// Someone who drinks. With an email and a password they can sign in;
+/// with an owner they are that person's friend and cannot.
+/// A CHECK constraint in the migration makes sure it is always one or the other.
+model Person {
+  id           Int      @id @default(autoincrement())
+  ownerId      Int?     @map("owner_id")
+  email        String?  @unique
+  passwordHash String?  @map("password_hash")
+  name         String
+  birthYear    Int      @map("birth_year")
+  sex          Sex
+  heightCm     Int      @map("height_cm")
+  weightKg     Int      @map("weight_kg")
+  pace         Pace     @default(average)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  owner       Person?           @relation("friends", fields: [ownerId], references: [id], onDelete: Cascade)
+  friends     Person[]          @relation("friends")
+  logins      Login[]
+  sessions    DrinkingSession[]
+  attendances Attendance[]
+  drinks      Drink[]
+
+  @@index([ownerId])
+  @@map("people")
+}
+
+/// A signed-in browser. Only a hash of its cookie is stored.
+model Login {
+  tokenHash String   @id @map("token_hash")
+  personId  Int      @map("person_id")
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+
+  person Person @relation(fields: [personId], references: [id], onDelete: Cascade)
+
+  @@index([personId])
+  @@map("logins")
+}
+
+/// The time period: 31.12.2026 18:00 - 23:00. Periods may overlap.
+model DrinkingSession {
+  id        Int       @id @default(autoincrement())
+  ownerId   Int       @map("owner_id")
+  name      String
+  startsAt  DateTime  @map("starts_at") @db.Timestamptz(3)
+  /// null = still going
+  endsAt    DateTime? @map("ends_at") @db.Timestamptz(3)
+  food      Food
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  owner       Person       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  attendances Attendance[]
+  drinks      Drink[]
+
+  @@index([ownerId, startsAt])
+  @@map("drinking_sessions")
+}
+
+/// Who was at which session.
+model Attendance {
+  sessionId Int @map("session_id")
+  personId  Int @map("person_id")
+
+  session DrinkingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  person  Person          @relation(fields: [personId], references: [id], onDelete: Cascade)
+  drinks  Drink[]
+
+  @@id([sessionId, personId])
+  @@index([personId])
+  @@map("attendances")
+}
+
+/// One glass. It always belongs to a person AND a session, and through
+/// Attendance the database itself checks that the person was there.
+model Drink {
+  id         Int       @id @default(autoincrement())
+  sessionId  Int       @map("session_id")
+  personId   Int       @map("person_id")
+  /// A key from src/lib/drinks.ts, like "lager12"
+  kind       String
+  /// Only for "other…" kinds
+  customName String?   @map("custom_name")
+  ml         Int
+  abv        Float
+  /// null = spread over the session
+  takenAt    DateTime? @map("taken_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  session    DrinkingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  person     Person          @relation(fields: [personId], references: [id], onDelete: Cascade)
+  attendance Attendance      @relation(fields: [sessionId, personId], references: [sessionId, personId], onDelete: NoAction)
+
+  @@index([sessionId, personId])
+  @@index([personId])
+  @@map("drinks")
+}
