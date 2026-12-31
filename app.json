@@ -1,0 +1,19 @@
+{
+  "name": "day-after",
+  "scripts": {
+    "dokku": {
+      "predeploy": "npm run db:deploy"
+    }
+  },
+  "healthchecks": {
+    "web": [
+      {
+        "type": "startup",
+        "name": "web check",
+        "description": "Checking that /up answers before switching traffic",
+        "path": "/up",
+        "attempts": 5
+      }
+    ]
+  }
+}

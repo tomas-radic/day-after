@@ -1,0 +1,17 @@
+# Not needed in the image, or must never get there
+.git
+.claude
+.env*
+.next
+node_modules
+src/generated
+design
+README.md
+AGENTS.md
+compose.yaml
+**/*.test.ts
+src/server/testing
+vitest.config.ts
+tsconfig.tsbuildinfo
+.DS_Store
+**/.DS_Store
