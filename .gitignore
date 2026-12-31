@@ -1,0 +1,20 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# generated from prisma/schema.prisma by `prisma generate`
+/src/generated/
+
+# secrets: every .env file except the example
+.env*
+!.env.example
+
+# misc
+.DS_Store
+/.idea/
+npm-debug.log*
+/coverage
