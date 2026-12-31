@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
+import { PreferencesProvider } from "@/components/preferences";
+import { ZoneSync } from "@/components/zone-sync";
+import { getLocale, getZone } from "@/server/request";
 import "./globals.css";
 
 // next/font downloads the fonts at build time and serves them from our own domain,
@@ -19,10 +22,14 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [locale, zone] = await Promise.all([getLocale(), getZone()]);
   return (
-    <html lang="en" className={`${text.variable} ${big.variable}`}>
-      <body>{children}</body>
+    <html lang={locale} className={`${text.variable} ${big.variable}`}>
+      <body>
+        <PreferencesProvider locale={locale} zone={zone}>{children}</PreferencesProvider>
+        <ZoneSync zone={zone} />
+      </body>
     </html>
   );
 }
