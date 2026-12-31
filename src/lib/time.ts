@@ -103,3 +103,6 @@ export function axisHours(zone: string, from: number, to: number, max: number): 
   }
   return ticks;
 }
+
+/** The current time, rounded down to a whole minute. */
+export const thisMinute = (): number => Math.floor(Date.now() / 60_000) * 60_000;

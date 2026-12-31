@@ -26,9 +26,11 @@ button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulati
 .top{background:var(--room);display:flex;align-items:center;gap:20px;padding:12px var(--gut)}
 .langs{display:flex;order:2}.langs button{min-width:40px;min-height:44px;color:var(--soft)}.langs [aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .door .head{margin:0;flex-wrap:nowrap}
-.brand{font:800 28px/1 var(--big);margin-right:auto;min-height:44px}
+.brand,.mate,.race a,.tab{color:inherit;text-decoration:none}
+.me{order:3}
+.brand{font:800 28px/1 var(--big);margin-right:auto;min-height:44px;display:flex;align-items:center}
 nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--paper);border-top:2px solid var(--ink);display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
-nav .tab{min-height:46px;font-weight:600;border-radius:8px}
+nav .tab{display:grid;place-items:center;min-height:46px;font-weight:600;border-radius:8px}
 nav .tab[aria-current]{font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 
 /* a person is a glass, filled to their level */
@@ -43,7 +45,7 @@ nav .tab[aria-current]{font-weight:700;text-decoration:underline;text-decoration
 .level small{font-size:.42em;letter-spacing:0}
 .until{padding-top:14px;max-width:44ch}
 .until strong{display:block;font:800 36px/1.05 var(--big)}
-.chart{position:relative;margin-top:6px}
+.chart{min-height:264px;position:relative;margin-top:6px}
 .chart svg{display:block;width:100%}
 .chart text{font-size:14px;fill:var(--ink)}
 .chart .t-soft{fill:var(--soft)}
@@ -53,7 +55,8 @@ nav .tab[aria-current]{font-weight:700;text-decoration:underline;text-decoration
 .key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
 .key span{display:flex;align-items:center;gap:8px}
 .key i{width:22px;height:12px;border-radius:2px;background:var(--beer);border-top:3px solid var(--ink)}
-.key i.slow{background:var(--haze);border-top:2px dashed var(--ink)}
+.key i.slow{background:var(--haze);border-top:2px dashed var(--ink)}.key i.plain{border:0}
+.key i.line{width:3px;height:18px;border:0;background:var(--pen)}
 
 .band{padding:20px var(--gut) 28px;background:var(--beer)}
 .inner{max-width:1240px;margin:auto}
@@ -84,12 +87,12 @@ th,td{text-align:right;padding:7px 0;border-bottom:1px solid var(--hair)}th:firs
 
 /* friends */
 .race{display:grid;gap:10px;padding:0;margin:0;list-style:none}
-.race button{width:100%;background:var(--paper);border-radius:10px;overflow:hidden;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px 14px 0}
+.race a{width:100%;background:var(--paper);border-radius:10px;overflow:hidden;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px 14px 0}
 .race b{font:800 27px/1 var(--big);display:block}
 .race .r{text-align:right}
 .race svg{grid-column:1/-1;display:block;width:calc(100% + 28px);margin:0 -14px}
 .ticks{position:relative;height:26px;font-size:14px}.ticks span{position:absolute;transform:translateX(-50%)}
-.intro{background:var(--room);padding:18px var(--gut) 26px}.intro h1{font-size:clamp(40px,11vw,64px)}
+.intro{background:var(--room);padding:18px var(--gut) 26px}.intro p{padding-top:10px}.intro h1{font-size:clamp(40px,11vw,64px)}
 
 /* sheets */
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:620px;max-height:94dvh;background:var(--paper);color:var(--ink);border-radius:16px 16px 0 0;overflow:auto;overscroll-behavior:contain}
@@ -117,8 +120,8 @@ fieldset{border:0;margin:0;padding:0}legend,label.f>span,.lab{font-weight:700;ma
 .vessel{width:34px;height:42px}.vessel .g{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .save{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--hair);margin:0 -18px;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
 .err{color:var(--bad);font-weight:600}.err:empty{display:none}
-#toast{position:fixed;z-index:9;left:16px;right:16px;bottom:92px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--room);border-radius:8px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:12px}
-#toast:empty{display:none}#toast button{min-height:44px;padding:0 10px;font-weight:700;text-decoration:underline}
+.toast{position:fixed;z-index:9;left:16px;right:16px;bottom:92px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--room);border-radius:8px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:12px}
+.toast button{min-height:44px;padding:0 10px;font-weight:700;text-decoration:underline}
 
 /* sign in */
 .door{min-height:100dvh;display:grid;background:var(--beer);grid-template-rows:auto 1fr}
@@ -128,7 +131,7 @@ fieldset{border:0;margin:0;padding:0}legend,label.f>span,.lab{font-weight:700;ma
 .door form{background:var(--paper);padding:26px var(--gut) 34px;display:grid;gap:16px;align-content:start}
 .door form>*{width:100%;max-width:460px}
 
-@media(max-width:799px){body.in{padding-bottom:84px}}
+@media(max-width:799px){.app{padding-bottom:84px}}
 @media(min-width:800px){
  nav{position:static;order:1;border:0;background:none;padding:0;display:flex;gap:18px}
  nav .tab{order:-1;padding:0 6px}
@@ -136,10 +139,13 @@ fieldset{border:0;margin:0;padding:0}legend,label.f>span,.lab{font-weight:700;ma
  .slips{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
  dialog{margin:auto;border-radius:14px}
  .door{grid-template:1fr/1.2fr 1fr}.door form{align-content:center}.door .pic{align-content:end}.door .pic svg{max-height:84vh}.door form{padding:40px}
- #toast{bottom:24px}
+ .toast{bottom:24px}
 }
 @media(prefers-reduced-motion:no-preference){
- .chart svg .liquid{animation:pour .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% var(--base)}
+ .chart svg .liquid{animation:pour .9s cubic-bezier(.2,.8,.2,1) both}
  @keyframes pour{from{transform:scaleY(.02)}}
  dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}
 }
+.oops{min-height:100dvh;display:grid;align-content:center;justify-items:start;gap:20px}
+.sure{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn[aria-disabled=true],.btn:disabled{opacity:.6}

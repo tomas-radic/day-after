@@ -62,14 +62,14 @@ export function MomentField({ label, value, onChange }: { label: string; value: 
   );
 }
 
-type StepperProps = { value: number; less: string; more: string; onLess: () => void; onMore: () => void; disabled?: boolean };
+type StepperProps = { value: number; less: string; more: string; onLess: () => void; onMore: () => void };
 
-export function Stepper({ value, less, more, onLess, onMore, disabled }: StepperProps) {
+export function Stepper({ value, less, more, onLess, onMore }: StepperProps) {
   return (
     <span className="step">
-      <button type="button" aria-label={less} onClick={onLess} disabled={disabled}>−</button>
+      <button type="button" aria-label={less} onClick={onLess}>−</button>
       <output>{value}</output>
-      <button type="button" aria-label={more} onClick={onMore} disabled={disabled}>+</button>
+      <button type="button" aria-label={more} onClick={onMore}>+</button>
     </span>
   );
 }
